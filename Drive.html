@@ -8,7 +8,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
 body { background: #f2f4f7; color: #222; overflow-x: hidden; }
 
-/* ===== ANIMATIONS ===== */
+/* ===== MOVING BANNER ANIMATIONS ===== */
 @keyframes gradientMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 @keyframes fadeSlideUp { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
@@ -17,10 +17,26 @@ body { background: #f2f4f7; color: #222; overflow-x: hidden; }
 @keyframes shine { 0%{left:-100%} 100%{left:120%} }
 @keyframes zoomIn { from{transform:scale(0.95); opacity:0} to{transform:scale(1); opacity:1} }
 @keyframes bounceIcon { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes marqueeMove { from{transform:translateX(100%)} to{transform:translateX(-100%)} }
+@keyframes driveAcross { 0%{left:-80px} 100%{left:110%} }
+@keyframes roadMove { from{background-position:0 0} to{background-position:-60px 0} }
+@keyframes wheelSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 
-.top-bar { background: linear-gradient(270deg, #0f5132, #198754, #ff6b00, #0f5132); background-size: 300% 300%; animation: gradientMove 6s ease infinite; color: #fff; padding: 22px 12px; text-align: center; }
-.top-bar h1 { font-size: 32px; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); animation: floatUp 3s ease-in-out infinite; }
-.top-bar p { font-size: 13px; margin-top: 5px; opacity: 0.9; }
+/* ===== NEW MOVING TOP BANNER ===== */
+.top-bar { background: linear-gradient(270deg, #0f5132, #198754, #ff6b00, #ff9a00, #0f5132); background-size: 300% 300%; animation: gradientMove 5s ease infinite; color: #fff; padding: 0; text-align: center; position: relative; overflow: hidden; }
+.top-bar-inner { padding: 22px 12px 12px 12px; position: relative; z-index: 2; }
+.top-bar h1 { font-size: 34px; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); animation: floatUp 3s ease-in-out infinite; }
+.top-bar p { font-size: 13px; margin-top: 5px; opacity: 0.95; font-weight: 600; letter-spacing: 1px; }
+/* Moving Road */
+.moving-road { height: 28px; background: #111; position: relative; overflow: hidden; border-top: 2px dashed #ffcc00; }
+.moving-road::before { content: ''; position: absolute; top: 12px; left: 0; right: 0; height: 3px; background-image: linear-gradient(90deg, #fff 50%, transparent 50%); background-size: 30px 3px; animation: roadMove 0.6s linear infinite; }
+.moving-vehicle { position: absolute; top: -2px; font-size: 26px; animation: driveAcross 5s linear infinite; z-index: 2; }
+.moving-vehicle2 { position: absolute; top: -2px; font-size: 22px; animation: driveAcross 7s linear infinite; animation-delay: 2.5s; z-index: 2; opacity: 0.9; }
+
+/* Moving Offer Ticker */
+.moving-ticker { background: #111; color: #ffcc00; padding: 8px; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.moving-ticker span { display: inline-block; animation: marqueeMove 14s linear infinite; }
+
 .hero-banner { background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900'); background-size: cover; background-position: center; color: #fff; border-radius: 16px; padding: 28px 16px; margin-bottom: 14px; animation: fadeSlideUp 0.6s ease; position: relative; overflow: hidden; }
 .hero-banner h2 { font-size: 26px; line-height: 1.2; }
 .hero-banner p { font-size: 14px; margin: 8px 0 14px 0; opacity: 0.95; }
@@ -62,18 +78,28 @@ input:focus, select:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15
 .service-icon { font-size: 36px; margin-bottom: 6px; display: block; animation: bounceIcon 2s ease-in-out infinite; }
 .feature-row { display: flex; gap: 10px; margin-top: 12px; }
 .feature-row div { flex: 1; background: #f8f9fa; border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; font-weight: 600; }
-.marquee { background: #111; color: #fff; padding: 8px; border-radius: 10px; margin-bottom: 14px; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 600; }
-.marquee span { display: inline-block; animation: marqueeMove 12s linear infinite; }
-@keyframes marqueeMove { from{transform:translateX(100%)} to{transform:translateX(-100%)} }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .hero-banner h2 { font-size: 22px; } }
 </style>
 </head>
 <body>
 
+<!-- ===== MOVING BANNER START ===== -->
 <div class="top-bar">
-<h1>🚀 DriveShift</h1>
-<p>Drive &nbsp;|&nbsp; Delivery &nbsp;|&nbsp; House Shifting</p>
+  <div class="top-bar-inner">
+    <h1>🚀 DriveShift</h1>
+    <p>Drive &nbsp;|&nbsp; Delivery &nbsp;|&nbsp; House Shifting</p>
+  </div>
+  <!-- Moving Road with Vehicles -->
+  <div class="moving-road">
+    <div class="moving-vehicle">🏍️💨</div>
+    <div class="moving-vehicle2">🚚💨</div>
+  </div>
 </div>
+
+<div class="moving-ticker">
+  <span>🔥 TODAY OFFER: 20% OFF with code SHIFT20 &nbsp; • &nbsp; Free Pickup in Baddi &nbsp; • &nbsp; 24x7 Service Available &nbsp; • &nbsp; 🚀 DriveShift &nbsp; • &nbsp; 🔥 TODAY OFFER: 20% OFF with code SHIFT20 &nbsp; • &nbsp; Free Pickup in Baddi &nbsp; • &nbsp; 24x7 Service Available &nbsp; • &nbsp;</span>
+</div>
+<!-- ===== MOVING BANNER END ===== -->
 
 <div class="main-nav">
 <button class="active" onclick="openPage('home', this)">🏠 Home</button>
@@ -87,8 +113,6 @@ input:focus, select:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15
 <div class="container">
 
 <div id="home" class="page active">
-<div class="marquee"><span>🔥 TODAY OFFER: 20% OFF with code SHIFT20 &nbsp; • &nbsp; Free Pickup in Baddi &nbsp; • &nbsp; 24x7 Service Available &nbsp; • &nbsp; 🚀 DriveShift</span></div>
-
 <div class="hero-banner">
 <h2>Rent Bike, Car & Truck<br>in Baddi @ Lowest Price</h2>
 <p>✅ Self Drive &nbsp; ✅ With Driver &nbsp; ✅ Instant Booking</p>
@@ -139,12 +163,12 @@ input:focus, select:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15
 <div id="vehicles" class="page">
 <h3 style="margin-bottom:12px;">🚗 Our Vehicles - Price per KM</h3>
 <div class="grid">
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600"><div class="inner"><h4>Scooty</h4><div class="rate">Rs. 3 / km</div><p>2 Seater | Self Drive | 45 KMPL</p><button class="primary-btn" onclick="selectVehicle('Scooty', 3)">Book Scooty</button></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600"><div class="inner"><h4>Bike</h4><div class="rate">Rs. 5 / km</div><p>2 Seater | Self Drive | 50 KMPL</p><button class="primary-btn" onclick="selectVehicle('Bike', 5)">Book Bike</button></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"><div class="inner"><h4>Car</h4><div class="rate">Rs. 12 / km</div><p>4 Seater | With / Without Driver</p><button class="primary-btn" onclick="selectVehicle('Car', 12)">Book Car</button></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600"><div class="inner"><h4>Tempo</h4><div class="rate">Rs. 15 / km</div><p>Up to 500 Kg | Delivery</p><button class="primary-btn" onclick="selectVehicle('Tempo', 15)">Book Tempo</button></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600"><div class="inner"><h4>Mini Truck</h4><div class="rate">Rs. 22 / km</div><p>Up to 1000 Kg | Shifting</p><button class="primary-btn" onclick="selectVehicle('Mini Truck', 22)">Book Mini Truck</button></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a3a2f0?w=600"><div class="inner"><h4>Large Truck</h4><div class="rate">Rs. 35 / km</div><p>Up to 5000 Kg | Shifting</p><button class="primary-btn" onclick="selectVehicle('Large Truck', 35)">Book Truck</button></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600" onerror="this.src='https://picsum.photos/600/400?random=11'"><div class="inner"><h4>Scooty</h4><div class="rate">Rs. 3 / km</div><p>2 Seater | Self Drive | 45 KMPL</p><button class="primary-btn" onclick="selectVehicle('Scooty', 3)">Book Scooty</button></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" onerror="this.src='https://picsum.photos/600/400?random=12'"><div class="inner"><h4>Bike</h4><div class="rate">Rs. 5 / km</div><p>2 Seater | Self Drive | 50 KMPL</p><button class="primary-btn" onclick="selectVehicle('Bike', 5)">Book Bike</button></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" onerror="this.src='https://picsum.photos/600/400?random=13'"><div class="inner"><h4>Car</h4><div class="rate">Rs. 12 / km</div><p>4 Seater | With / Without Driver</p><button class="primary-btn" onclick="selectVehicle('Car', 12)">Book Car</button></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600" onerror="this.src='https://picsum.photos/600/400?random=14'"><div class="inner"><h4>Tempo</h4><div class="rate">Rs. 15 / km</div><p>Up to 500 Kg | Delivery</p><button class="primary-btn" onclick="selectVehicle('Tempo', 15)">Book Tempo</button></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600" onerror="this.src='https://picsum.photos/600/400?random=15'"><div class="inner"><h4>Mini Truck</h4><div class="rate">Rs. 22 / km</div><p>Up to 1000 Kg | Shifting</p><button class="primary-btn" onclick="selectVehicle('Mini Truck', 22)">Book Mini Truck</button></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a3a2f0?w=600" onerror="this.src='https://picsum.photos/600/400?random=16'"><div class="inner"><h4>Large Truck</h4><div class="rate">Rs. 35 / km</div><p>Up to 5000 Kg | Shifting</p><button class="primary-btn" onclick="selectVehicle('Large Truck', 35)">Book Truck</button></div></div>
 </div>
 </div>
 
@@ -207,97 +231,4 @@ input:focus, select:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15
 <button class="primary-btn secondary-btn" onclick="alert('Welcome back! Login successful.')">Login as User</button>
 </div>
 <div class="box">
-<h3>🧑‍✈️ Driver Login / Sign Up</h3>
-<label>Mobile Number</label>
-<input placeholder="Enter mobile number">
-<label>Vehicle Number</label>
-<input placeholder="e.g. HP12-1234">
-<label>Driving License Number</label>
-<input placeholder="Enter license number">
-<button class="primary-btn" onclick="alert('Welcome driver! Login successful.')">Login as Driver</button>
-</div>
-</div>
-
-<div id="payment" class="page">
-<div class="box">
-<h3>💳 Payment</h3>
-<p id="payAmount" style="font-weight:700;">Amount to Pay: Rs. 500</p>
-<label>Payment Method</label>
-<select id="payMethod">
-<option>UPI</option>
-<option>Card</option>
-<option>Cash on Delivery</option>
-</select>
-<label>UPI ID / Card Number</label>
-<input id="payInput" placeholder="Enter UPI ID or Card Number">
-<button class="primary-btn" onclick="processPayment()">Pay Now</button>
-</div>
-<div id="successCard" class="box success-box" style="display:none;">
-<div class="check">✅</div>
-<h2>Payment Successful!</h2>
-<p style="margin-top:8px;">Your booking is confirmed.<br>Booking ID: <b id="bookingId"></b><br>Our driver will contact you shortly.</p>
-<button class="primary-btn secondary-btn" style="margin-top:14px;" onclick="openPage('home', document.querySelectorAll('.main-nav button')[0])">Back to Home</button>
-</div>
-</div>
-
-<p class="footer-note">DriveShift - Baddi | Chandigarh | Shimla | Solan | All Himachal</p>
-</div>
-
-<script>
-function openPage(pageId, btn) {
-  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
-  document.getElementById(pageId).classList.add('active');
-  document.querySelectorAll('.main-nav button').forEach(function(b){ b.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-  window.scrollTo(0, 0);
-}
-function searchVehicles() {
-  var from = document.getElementById('fromCity').value || 'Baddi';
-  var to = document.getElementById('toCity').value || 'Chandigarh';
-  document.getElementById('searchMsg').innerText = '12 vehicles available from ' + from + ' to ' + to + '. Check Vehicles page.';
-  openPage('vehicles', document.querySelectorAll('.main-nav button')[1]);
-}
-function selectVehicle(name, price) {
-  document.getElementById('vehicleSelect').value = name + ' - Rs.' + price + '/km';
-  document.getElementById('totalKm').value = 50;
-  calculatePrice();
-  openPage('booking', document.querySelectorAll('.main-nav button')[2]);
-}
-function calculatePrice() {
-  var km = document.getElementById('totalKm').value || 0;
-  var vehicle = document.getElementById('vehicleSelect').value;
-  var perKm = 3;
-  if (vehicle.includes('Bike')) perKm = 5;
-  if (vehicle.includes('Car')) perKm = 12;
-  if (vehicle.includes('Tempo')) perKm = 15;
-  if (vehicle.includes('Mini')) perKm = 22;
-  if (vehicle.includes('Large')) perKm = 35;
-  var driverCharge = document.getElementById('driverOption').value == 'yes' ? 500 : 0;
-  var total = (km * perKm) + driverCharge;
-  document.getElementById('totalFare').innerText = 'Total Fare: Rs. ' + total;
-  document.getElementById('payAmount').innerText = 'Amount to Pay: Rs. ' + total;
-  return total;
-}
-function calculateDelivery() {
-  var weight = document.getElementById('goodsWeight').value || 0;
-  var size = document.getElementById('goodsSize').value;
-  var price = 0; var suggestion = '';
-  if (weight < 100) { price = 200; suggestion = 'Suggested Vehicle: Bike / Scooty'; }
-  else if (weight < 600) { price = 800; suggestion = 'Suggested Vehicle: Tempo'; }
-  else if (weight < 1500) { price = 1500; suggestion = 'Suggested Vehicle: Mini Truck'; }
-  else { price = 3500; suggestion = 'Suggested Vehicle: Large Truck'; }
-  if (size == 'medium') price += 500;
-  if (size == 'large') price += 1500;
-  document.getElementById('deliveryPrice').innerText = 'Estimated Price: Rs. ' + price;
-  document.getElementById('vehicleSuggestion').innerText = suggestion;
-  document.getElementById('payAmount').innerText = 'Amount to Pay: Rs. ' + price;
-}
-function processPayment() {
-  var method = document.getElementById('payMethod').value;
-  document.getElementById('successCard').style.display = 'block';
-  document.getElementById('bookingId').innerText = 'DS' + Math.floor(1000 + Math.random() * 9000);
-  alert(method + ' payment completed successfully.');
-}
-</script>
-</body>
-</html>
+<h3>
