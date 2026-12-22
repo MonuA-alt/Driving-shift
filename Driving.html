@@ -44,9 +44,9 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vehicle-card{background:#fff;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.09);border:2px solid transparent;cursor:pointer}
 .vehicle-card.selected{border-color:#ff6b00;box-shadow:0 0 0 3px rgba(255,107,0,.25)}
-.vehicle-card img{width:100%;height:130px;object-fit:cover}
-.vehicle-card .inner{padding:12px}
-.vehicle-card h4{font-size:17px}
+.vehicle-card img{width:100%;height:100px;object-fit:cover}
+.vehicle-card .inner{padding:10px}
+.vehicle-card h4{font-size:16px}
 .rate{color:#0f5132;font-weight:800;background:#e6f4ea;display:inline-block;padding:4px 12px;border-radius:20px;margin:6px 0}
 .offer-strip{background:linear-gradient(90deg,#ff6b00,#ff9a00,#ff6b00);color:#fff;border-radius:12px;padding:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
 .offer-strip span{background:#fff;color:#ff6b00;padding:5px 12px;border-radius:20px;font-weight:800;font-size:13px;animation:bounceIcon 1s ease-in-out infinite;display:inline-block}
@@ -72,10 +72,13 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 .payment-card b{font-size:15px}
 .payment-card small{color:#555}
 .payment-box{display:none;background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px;margin-top:10px}
+.auto-note{font-size:12px;color:#888;text-align:center;margin-top:6px}
+.top-input-box{background:#f2f4f7;border:1px solid #ddd;border-radius:12px;padding:12px;margin-bottom:12px}
+.sticky-bar{position:sticky;bottom:0;background:#fff;padding:10px 0 4px 0;z-index:10}
 .progress{display:flex;gap:6px;margin-bottom:12px}
 .progress div{flex:1;height:6px;background:#ddd;border-radius:10px}
 .progress div.active{background:#ff6b00}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h2{font-size:22px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.vehicle-card img{height:90px}}
 </style>
 </head>
 <body>
@@ -127,7 +130,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">WhatsApp / SMS will not open now, please select a vehicle first</p>
 </div>
 
-<!-- STEP 2 : PURPOSE -->
+<!-- STEP 2 : PURPOSE - AUTO NEXT -->
 <div id="step2" class="step-box">
 <h3>🤔 Step 2: What Do You Want To Do?</h3>
 <p id="searchSummary" style="background:#f2f4f7;padding:10px;border-radius:10px;margin-bottom:12px"></p>
@@ -143,34 +146,51 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <p>Delivery / House Shifting / Goods Transport</p>
 </div>
 </div>
+<p class="auto-note">Tap any option, it will automatically go to the next step</p>
 <button class="btn btn-green" onclick="goToStep3()">Continue →</button>
 <button class="btn btn-outline" onclick="backToStep1()">← Back</button>
 </div>
 
-<!-- STEP 3A : TRAVEL VEHICLE -->
+<!-- STEP 3A : TRAVEL - KM UPAR, SCROLL NAHI KARNA PADEGA -->
 <div id="step3Travel" class="step-box">
 <h3>🚗 Step 3: Select a Vehicle for Travel</h3>
+<div class="top-input-box">
+<label>Total Distance (KM) - First Enter This</label>
+<input type="number" id="travelKm" placeholder="e.g. 50" oninput="calcTravelFare()" style="margin-bottom:6px">
+<label>Driver Option</label>
+<select id="travelDriver" onchange="calcTravelFare()" style="margin-bottom:0">
+<option value="no">Without Driver - Self Drive</option>
+<option value="yes">With Driver (+ Rs.500)</option>
+</select>
+</div>
+<p style="font-size:13px;font-weight:700;margin-bottom:8px">👇 Now Select Vehicle - No Scroll Needed</p>
 <div class="grid">
 <div class="vehicle-card" onclick="selectVehicle('Scooty',3,this)"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600"><div class="inner"><h4>Scooty</h4><div class="rate">Rs. 3 / km</div><p>2 Seater | Self Drive</p></div></div>
 <div class="vehicle-card" onclick="selectVehicle('Bike',5,this)"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600"><div class="inner"><h4>Bike</h4><div class="rate">Rs. 5 / km</div><p>2 Seater | Self Drive</p></div></div>
 <div class="vehicle-card" onclick="selectVehicle('Car',12,this)"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"><div class="inner"><h4>Car</h4><div class="rate">Rs. 12 / km</div><p>4 Seater | With / Without Driver</p></div></div>
 <div class="vehicle-card" onclick="selectVehicle('Tempo',15,this)"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600"><div class="inner"><h4>Tempo</h4><div class="rate">Rs. 15 / km</div><p>Small Goods + Travel</p></div></div>
 </div>
-<label>Total Distance (KM)</label>
-<input type="number" id="travelKm" placeholder="e.g. 50" oninput="calcTravelFare()">
-<label>Driver Option</label>
-<select id="travelDriver" onchange="calcTravelFare()">
-<option value="no">Without Driver - Self Drive</option>
-<option value="yes">With Driver (+ Rs.500)</option>
-</select>
 <p class="total" id="travelFare">Total Fare: Rs. 0</p>
+<div class="sticky-bar">
 <button class="btn btn-green" onclick="goToStep4()">Continue →</button>
 <button class="btn btn-outline" onclick="showStep(2)">← Back</button>
 </div>
+</div>
 
-<!-- STEP 3B : GOODS / DELIVERY -->
+<!-- STEP 3B : GOODS - WEIGHT UPAR, SCROLL NAHI KARNA PADEGA -->
 <div id="step3Goods" class="step-box">
 <h3>📦 Step 3: Enter Goods Details</h3>
+<div class="top-input-box">
+<label>Weight (Kg) - Approximate - First Enter This</label>
+<input type="number" id="goodsWeight" placeholder="e.g. 200" oninput="calcGoodsFare()" style="margin-bottom:6px">
+<label>Size</label>
+<select id="goodsSize" onchange="calcGoodsFare()" style="margin-bottom:0">
+<option value="small">Small - 1 or 2 Bags</option>
+<option value="medium">Medium - 1 Room Goods</option>
+<option value="large">Large - Full House Goods</option>
+</select>
+</div>
+<p id="vehicleSuggestion" style="font-weight:700;color:#0f5132;background:#e6f4ea;padding:10px;border-radius:10px"></p>
 <label>What are the goods?</label>
 <select id="goodsType" onchange="calcGoodsFare()">
 <option>House Shifting - Full House Goods</option>
@@ -179,34 +199,25 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <option>Shop Goods</option>
 <option>Furniture / Fridge / Washing Machine</option>
 </select>
-<label>Weight (Kg) - Approximate</label>
-<input type="number" id="goodsWeight" placeholder="e.g. 200" oninput="calcGoodsFare()">
-<label>Size</label>
-<select id="goodsSize" onchange="calcGoodsFare()">
-<option value="small">Small - 1 or 2 Bags</option>
-<option value="medium">Medium - 1 Room Goods</option>
-<option value="large">Large - Full House Goods</option>
-</select>
-<p id="vehicleSuggestion" style="font-weight:700;color:#0f5132;background:#e6f4ea;padding:10px;border-radius:10px"></p>
 <p class="total" id="goodsFare">Estimated Price: Rs. 0</p>
 <p style="font-size:13px;color:#555">Do you need a helper?</p>
 <select id="helperNeed"><option>No Helper Required</option><option>1 Helper Required</option><option>2 Helpers Required</option></select>
+<div class="sticky-bar">
 <button class="btn btn-green" onclick="goToStep4()">Continue →</button>
 <button class="btn btn-outline" onclick="showStep(2)">← Back</button>
 </div>
+</div>
 
-<!-- STEP 4 - NEW FLOW: CONFIRM -> PAYMENT -> SUCCESS -> MESSAGE -->
+<!-- STEP 4 - CONFIRM -> PAYMENT -> SUCCESS -> MESSAGE -->
 <div id="step4" class="step-box">
 <h3>✅ Step 4: Confirm Booking</h3>
 <div id="finalSummary" style="background:#f2f4f7;padding:14px;border-radius:12px;line-height:1.8;font-size:14px"></div>
 
-<!-- 1. CONFIRM BUTTON -->
 <div id="confirmSection">
 <button class="btn btn-green" onclick="showPaymentOptions()">✅ Confirm Booking</button>
 <button class="btn btn-outline" onclick="showStep(3)">← Back</button>
 </div>
 
-<!-- 2. PAYMENT OPTIONS - Confirm ke baad dikhega -->
 <div class="payment-box" id="paymentBox">
 <h3 style="margin-bottom:10px">💳 Select Payment Method</h3>
 <div class="payment-card" id="payCOD" onclick="selectPayment('cod')">
@@ -221,12 +232,12 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <div class="icon">💳</div>
 <div><b>Card Payment</b><br><small>Credit Card / Debit Card</small></div>
 </div>
+<p class="auto-note">Tap any payment method, it will automatically complete your booking</p>
 <p id="paymentInfo" style="background:#e6f4ea;padding:10px;border-radius:10px;font-size:13px;display:none"></p>
 <button class="btn btn-green" onclick="proceedAfterPayment()">Proceed To Complete Booking →</button>
 <button class="btn btn-outline" onclick="backToConfirm()">← Back</button>
 </div>
 
-<!-- 3. SUCCESS + MESSAGE - Sabse last me -->
 <div class="completed-box" id="completedBox">
 <div style="font-size:50px">✅</div>
 <h2>Your Booking Has Been Successfully Completed!</h2>
@@ -276,6 +287,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 
 <script>
 let booking = { purpose:'', vehicle:'', perKm:0, fare:0, payment:'' };
+let autoTimer = null;
 function showStep(n){
   document.querySelectorAll('.step-box').forEach(e=>e.classList.remove('active'));
   document.querySelectorAll('.progress div').forEach(e=>e.classList.remove('active'));
@@ -309,17 +321,26 @@ function selectPurpose(p){
   booking.purpose=p;
   document.getElementById('purposeTravel').classList.toggle('selected', p=='travel');
   document.getElementById('purposeGoods').classList.toggle('selected', p=='goods');
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(function(){ goToStep3(); }, 500);
 }
 function goToStep3(){
   if(!booking.purpose){ alert('Please select one - Travel or Goods?'); return; }
   showStep(3);
   if(booking.purpose=='goods') calcGoodsFare();
 }
+// Bike select karte hi turant next - kyunki KM pehle se bhara hoga, scroll nahi karna padega
 function selectVehicle(name,price,el){
   booking.vehicle=name; booking.perKm=price;
   document.querySelectorAll('#step3Travel .vehicle-card').forEach(c=>c.classList.remove('selected'));
   el.classList.add('selected');
   calcTravelFare();
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(function(){
+    let km=document.getElementById('travelKm').value;
+    if(km && km>0){ goToStep4(); }
+    else { alert('Please enter Total Distance (KM) first'); document.getElementById('travelKm').focus(); }
+  }, 500);
 }
 function calcTravelFare(){
   let km=document.getElementById('travelKm').value||0;
@@ -345,6 +366,7 @@ function calcGoodsFare(){
 function goToStep4(){
   if(booking.purpose=='travel'){
     if(!booking.vehicle){ alert('Please select a vehicle'); return; }
+    if(!booking.km || booking.km<=0){ alert('Please enter Total Distance (KM)'); return; }
     calcTravelFare();
     booking.goodsType='';
     booking.helper='';
@@ -364,7 +386,6 @@ function goToStep4(){
   document.getElementById('paymentInfo').style.display='none';
   showStep(4);
 }
-// ===== NEW FLOW =====
 function showPaymentOptions(){
   document.getElementById('confirmSection').style.display='none';
   document.getElementById('paymentBox').style.display='block';
@@ -384,6 +405,8 @@ function selectPayment(type){
   if(type=='cod'){ booking.paymentText='Cash on Delivery'; info.innerHTML='💵 <b>Cash on Delivery selected.</b> Please keep Rs. '+booking.fare+' cash ready. Pay to driver after ride / delivery.'; }
   if(type=='online'){ booking.paymentText='Online Payment - UPI'; info.innerHTML='📱 <b>Online Payment - UPI selected.</b> After booking, we will share UPI ID / QR on WhatsApp. Amount: Rs. '+booking.fare; }
   if(type=='card'){ booking.paymentText='Card Payment'; info.innerHTML='💳 <b>Card Payment selected.</b> You can pay by Credit / Debit Card to driver via machine / link. Amount: Rs. '+booking.fare; }
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(function(){ proceedAfterPayment(); }, 800);
 }
 function proceedAfterPayment(){
   if(!booking.payment){ alert('Please select a payment method'); return; }
