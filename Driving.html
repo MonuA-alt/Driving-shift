@@ -62,6 +62,10 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 .purpose-card h3{font-size:20px;margin-bottom:6px}
 .success-box{background:#e6f4ea;border:1px solid #198754;border-radius:12px;padding:14px;text-align:center;margin-top:12px;display:none}
 .success-box b{color:#0f5132}
+.completed-box{background:linear-gradient(135deg,#e6f4ea,#d1e7dd);border:2px solid #198754;border-radius:16px;padding:20px;text-align:center;margin-top:14px;display:none}
+.completed-box h2{color:#0f5132;font-size:22px;margin-bottom:6px}
+.completed-box p{color:#333;font-size:14px;line-height:1.7}
+.booking-id{background:#0f5132;color:#fff;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:800;font-size:15px;margin:8px 0;letter-spacing:1px}
 .progress{display:flex;gap:6px;margin-bottom:12px}
 .progress div{flex:1;height:6px;background:#ddd;border-radius:10px}
 .progress div.active{background:#ff6b00}
@@ -185,15 +189,28 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <button class="btn btn-outline" onclick="showStep(2)">← Back</button>
 </div>
 
-<!-- STEP 4 - FIXED: WhatsApp First, SMS Second -->
+<!-- STEP 4 -->
 <div id="step4" class="step-box">
 <h3>✅ Step 4: Confirm Booking</h3>
 <div id="finalSummary" style="background:#f2f4f7;padding:14px;border-radius:12px;line-height:1.8;font-size:14px"></div>
 <div class="success-box" id="successBox">✅ <b>Request Saved!</b><br>Please confirm via WhatsApp using the button below.</div>
+<div id="confirmButtons">
 <button class="btn btn-whatsapp" onclick="finalWhatsApp()">💬 Confirm via WhatsApp</button>
 <button class="btn btn-green" onclick="finalSMS()">💬 Confirm via Normal SMS</button>
 <a href="tel:+918091086330" class="btn">📞 Book by Call - 80910 86330</a>
 <button class="btn btn-outline" onclick="showStep(3)">← Back</button>
+</div>
+
+<!-- SUCCESS MESSAGE - VISIBLE AFTER CONFIRMATION -->
+<div class="completed-box" id="completedBox">
+<div style="font-size:50px">✅</div>
+<h2>Your Booking Has Been Successfully Completed!</h2>
+<p>Thank you for choosing DriveShift.<br>Our team will call you shortly to confirm your booking.</p>
+<div><span class="booking-id" id="bookingIdText">Booking ID: DS0000</span></div>
+<p id="completedSummary" style="margin-top:8px"></p>
+<a href="tel:+918091086330" class="btn btn-green">📞 Call DriveShift - 80910 86330</a>
+<button class="btn btn-outline" onclick="location.reload()">Book Another Ride →</button>
+</div>
 </div>
 
 </div>
@@ -312,7 +329,19 @@ function goToStep4(){
     document.getElementById('finalSummary').innerHTML='<b>📦 Goods / Shifting Booking</b><br>Name: '+booking.name+'<br>Phone: '+booking.phone+'<br>Route: '+booking.from+' → '+booking.to+'<br>Date: '+booking.date+'<br>Goods: '+booking.goodsType+'<br>Weight: '+booking.weight+' Kg<br>Vehicle: '+booking.vehicle+'<br>Helper: '+booking.helper+'<br><b>Estimated Price: Rs. '+booking.fare+'</b>';
   }
   document.getElementById('successBox').style.display='block';
+  document.getElementById('completedBox').style.display='none';
+  document.getElementById('confirmButtons').style.display='block';
   showStep(4);
+}
+function showBookingSuccess(){
+  let bookingId = 'DS' + Math.floor(1000 + Math.random()*9000);
+  booking.bookingId = bookingId;
+  document.getElementById('bookingIdText').innerText = 'Booking ID: ' + bookingId;
+  document.getElementById('completedSummary').innerHTML = '<b>'+booking.from+' → '+booking.to+'</b><br>Vehicle: '+booking.vehicle+' | Total: Rs. '+booking.fare+'<br>Please save your Booking ID for reference.';
+  document.getElementById('completedBox').style.display='block';
+  document.getElementById('confirmButtons').style.display='none';
+  document.getElementById('successBox').style.display='none';
+  document.getElementById('completedBox').scrollIntoView({behavior:'smooth'});
 }
 function finalWhatsApp(){
   let msg='';
@@ -321,9 +350,9 @@ function finalWhatsApp(){
   } else {
     msg='Hi DriveShift! Goods / Shifting Booking:\nName: '+booking.name+'\nPhone: '+booking.phone+'\nPickup: '+booking.from+'\nDrop: '+booking.to+'\nDate: '+booking.date+'\nGoods: '+booking.goodsType+'\nWeight: '+booking.weight+' Kg\nVehicle: '+booking.vehicle+'\nHelper: '+booking.helper+'\nEstimated Price: Rs. '+booking.fare;
   }
-  window.open('https://wa.me/918091086330?text='+encodeURIComponent(msg),'_blank');
+  showBookingSuccess();
+  setTimeout(function(){ window.open('https://wa.me/918091086330?text='+encodeURIComponent(msg),'_blank'); }, 500);
 }
-// ===== FIXED SMS FUNCTION - Android + iPhone Dono Me Chalega =====
 function finalSMS(){
   let msg='';
   if(booking.purpose=='travel'){
@@ -331,21 +360,10 @@ function finalSMS(){
   } else {
     msg='Hi DriveShift! Goods Booking: Name: '+booking.name+' Phone: '+booking.phone+' Pickup: '+booking.from+' Drop: '+booking.to+' Date: '+booking.date+' Goods: '+booking.goodsType+' Weight: '+booking.weight+' Kg Vehicle: '+booking.vehicle+' Helper: '+booking.helper+' Estimated Price: Rs. '+booking.fare;
   }
-  // iPhone ke liye &body=, Android ke liye ?body=
+  showBookingSuccess();
   let isIPhone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  let smsLink;
-  if(isIPhone){
-    smsLink = 'sms:+918091086330&body=' + encodeURIComponent(msg);
-  } else {
-    smsLink = 'sms:+918091086330?body=' + encodeURIComponent(msg);
-  }
-  window.location.href = smsLink;
-  // Agar SMS app na khule to 2 sec baad WhatsApp ka option dega
-  setTimeout(function(){
-    if(confirm('SMS app did not open? Send via WhatsApp?')){
-      finalWhatsApp();
-    }
-  }, 2000);
+  let smsLink = isIPhone ? 'sms:+918091086330&body=' + encodeURIComponent(msg) : 'sms:+918091086330?body=' + encodeURIComponent(msg);
+  setTimeout(function(){ window.location.href = smsLink; }, 500);
 }
 </script>
 
