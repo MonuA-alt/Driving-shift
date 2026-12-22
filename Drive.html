@@ -31,12 +31,15 @@ body{background:#f2f4f7;color:#222;overflow-x:hidden}
 .box{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .box h3{margin-bottom:8px;font-size:18px}
 .box p{font-size:14px;color:#555;line-height:1.6}
-.btn{display:block;text-align:center;background:linear-gradient(90deg,#ff6b00,#ff8c00);color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;margin-top:10px;box-shadow:0 4px 10px rgba(255,107,0,.3);position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+label{font-size:13px;font-weight:600;color:#333;display:block;margin-top:4px}
+input,select{width:100%;padding:12px;margin:6px 0 12px 0;border:1px solid #ccc;border-radius:10px;font-size:15px;outline:none;background:#fff}
+input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50,.15)}
+.btn{display:block;text-align:center;background:linear-gradient(90deg,#ff6b00,#ff8c00);color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;margin-top:10px;box-shadow:0 4px 10px rgba(255,107,0,.3);position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none;width:100%}
 .btn:active{transform:scale(.97)}
 .btn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 2.5s infinite;pointer-events:none}
 .btn-green{background:linear-gradient(90deg,#0f5132,#198754);box-shadow:0 4px 10px rgba(15,81,50,.3)}
 .btn-whatsapp{background:linear-gradient(90deg,#25D366,#128C7E);box-shadow:0 4px 10px rgba(37,211,102,.3)}
-.btn-small{display:inline-block;padding:11px 22px;border-radius:25px;animation:pulseBtn 1.8s infinite}
+.btn-small{display:inline-block;padding:11px 22px;border-radius:25px;animation:pulseBtn 1.8s infinite;width:auto}
 .btn-outline{background:#fff;color:#0f5132;border:2px solid #0f5132;box-shadow:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vehicle-card{background:#fff;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.09)}
@@ -50,6 +53,7 @@ body{background:#f2f4f7;color:#222;overflow-x:hidden}
 .hero h2{font-size:26px;line-height:1.2}
 .hero p{font-size:14px;margin:8px 0 14px 0}
 .footer-note{font-size:12px;color:#888;text-align:center;margin-top:10px}
+.total{font-size:18px;color:#ff6b00;font-weight:800;margin:8px 0}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero h2{font-size:22px}}
 </style>
 </head>
@@ -82,10 +86,22 @@ body{background:#f2f4f7;color:#222;overflow-x:hidden}
 
 <div class="offer-strip"><div><b>🎉 First Booking Offer</b><br><small>Get 20% OFF on all vehicles</small></div><span>SHIFT20</span></div>
 
+<!-- ===== PEHLE WALA SEARCH BOX WAPAS ===== -->
 <div class="box">
 <h3>📍 Where do you want to go?</h3>
-<p>Baddi se Chandigarh, Shimla, Solan - kahin bhi jana ho, neeche gadi chuno aur WhatsApp pe book karo.</p>
-<a href="#vehicles" class="btn">🔍 Search Vehicles</a>
+<label>Pickup City</label>
+<input id="fromCity" placeholder="e.g. Baddi" value="Baddi">
+<label>Drop City</label>
+<input id="toCity" placeholder="e.g. Chandigarh">
+<label>Travel Date</label>
+<input type="date" id="travelDate">
+<label>Your Name</label>
+<input id="custName" placeholder="e.g. Amit">
+<label>Mobile Number</label>
+<input id="custPhone" placeholder="e.g. 80910 86330" type="tel">
+<button class="btn" onclick="searchVehicles()">🔍 Search Vehicles</button>
+<p id="searchMsg" style="margin-top:10px;font-weight:700;color:#0f5132;text-align:center"></p>
+<a href="#vehicles" class="btn btn-outline">🚗 Vehicles Dekho →</a>
 </div>
 
 <div class="grid">
@@ -108,20 +124,61 @@ body{background:#f2f4f7;color:#222;overflow-x:hidden}
 </div>
 </div>
 
+<!-- ===== PEHLE WALA BOOKING FORM WAPAS ===== -->
 <div id="booking" class="box">
 <h3>📝 Book Your Vehicle</h3>
-<p>Apni gadi chuno, WhatsApp khulega, bas SEND dabana hai.</p>
-<a href="https://wa.me/918091086330?text=Hi%20DriveShift!%20Mujhe%20booking%20karni%20hai.%20Vehicle%20-%20%20Pickup%20-%20%20Drop%20-%20%20Date%20-%20" class="btn btn-whatsapp">💬 WhatsApp Pe Book Karo</a>
-<a href="tel:+918091086330" class="btn btn-green">📞 Call Karke Book Karo - 80910 86330</a>
-<a href="#vehicles" class="btn btn-outline">← Back To Vehicles</a>
-<p style="margin-top:12px;text-align:center">📞 +91 80910 86330<br>📧 amitabu246@gmail.com<br>📍 Baddi | Chandigarh | Shimla | Solan</p>
+<label>Select Vehicle</label>
+<select id="vehicleSelect">
+<option>Scooty - Rs.3/km</option>
+<option>Bike - Rs.5/km</option>
+<option>Car - Rs.12/km</option>
+<option>Tempo - Rs.15/km</option>
+<option>Mini Truck - Rs.22/km</option>
+<option>Large Truck - Rs.35/km</option>
+</select>
+<label>Your Name</label>
+<input id="bookName" placeholder="Apna naam likho">
+<label>Mobile Number</label>
+<input id="bookPhone" placeholder="Apna mobile number" type="tel">
+<label>Pickup Location</label>
+<input id="pickupLoc" placeholder="e.g. Baddi">
+<label>Drop Location</label>
+<input id="dropLoc" placeholder="e.g. Chandigarh">
+<label>Booking Date</label>
+<input type="date" id="bookDate">
+<label>Booking Time</label>
+<input type="time" id="bookTime">
+<label>Driver Option</label>
+<select id="driverOption">
+<option value="no">Without Driver - Self Drive</option>
+<option value="yes">With Driver (+ Rs.500)</option>
+</select>
+<label>Total Distance (KM)</label>
+<input type="number" id="totalKm" placeholder="e.g. 50" oninput="calculatePrice()">
+<p class="total" id="totalFare">Total Fare: Rs. 0</p>
+<button class="btn btn-green" onclick="bookNowWhatsApp()">💬 WhatsApp Pe Book Karo</button>
+<a href="tel:+918091086330" class="btn">📞 Call Karke Book Karo - 80910 86330</a>
 </div>
 
 <div id="delivery" class="box">
-<h3>📦 Delivery / Shifting Price</h3>
-<p>• 0-100 Kg - Rs. 200 - Bike / Scooty<br>• 100-600 Kg - Rs. 800 - Tempo<br>• 600-1500 Kg - Rs. 1500 - Mini Truck<br>• 1500+ Kg - Rs. 3500 - Large Truck<br><br>+ 1 Room = + Rs.500, Full House = + Rs.1500</p>
-<a href="https://wa.me/918091086330?text=Hi%20DriveShift!%20Mujhe%20Delivery%20/%20Shifting%20karwani%20hai." class="btn btn-whatsapp">💬 Delivery Book Karo</a>
-<a href="#booking" class="btn">📝 Booking Page →</a>
+<h3>📦 Delivery / Shifting Price Calculator</h3>
+<label>Your Name</label>
+<input id="delName" placeholder="Apna naam">
+<label>Pickup City</label>
+<input id="delFrom" placeholder="e.g. Baddi">
+<label>Drop City</label>
+<input id="delTo" placeholder="e.g. Shimla">
+<label>Weight of Goods (Kg)</label>
+<input type="number" id="goodsWeight" placeholder="e.g. 200" oninput="calculateDelivery()">
+<label>Size of Shifting</label>
+<select id="goodsSize" onchange="calculateDelivery()">
+<option value="small">Small - 1 or 2 Bags</option>
+<option value="medium">Medium - 1 Room Goods</option>
+<option value="large">Large - Full House Goods</option>
+</select>
+<p class="total" id="deliveryPrice">Estimated Price: Rs. 0</p>
+<p id="vehicleSuggestion" style="font-weight:700;color:#0f5132;"></p>
+<button class="btn btn-whatsapp" onclick="bookDeliveryWhatsApp()">💬 Delivery Book Karo</button>
 </div>
 
 <div id="payment" class="box">
@@ -134,6 +191,71 @@ body{background:#f2f4f7;color:#222;overflow-x:hidden}
 
 <p class="footer-note">DriveShift - Baddi | Chandigarh | Shimla | Solan | All Himachal<br>📞 +91 80910 86330 | 📧 amitabu246@gmail.com<br>© 2026 DriveShift</p>
 </div>
+
+<script>
+function searchVehicles(){
+  var from = document.getElementById('fromCity').value || 'Baddi';
+  var to = document.getElementById('toCity').value || 'Chandigarh';
+  var date = document.getElementById('travelDate').value || 'Jaldi';
+  var name = document.getElementById('custName').value || '';
+  var phone = document.getElementById('custPhone').value || '';
+  document.getElementById('searchMsg').innerText = '12 vehicles available from ' + from + ' to ' + to + ' on ' + date + '. WhatsApp khul raha hai...';
+  var msg = 'Hi DriveShift! Mujhe booking karni hai.\nName: ' + name + '\nPhone: ' + phone + '\nPickup City: ' + from + '\nDrop City: ' + to + '\nDate: ' + date;
+  window.open('https://wa.me/918091086330?text=' + encodeURIComponent(msg), '_blank');
+  document.getElementById('vehicles').scrollIntoView({behavior:'smooth'});
+}
+function calculatePrice(){
+  var km = document.getElementById('totalKm').value || 0;
+  var vehicle = document.getElementById('vehicleSelect').value;
+  var perKm = 3;
+  if(vehicle.includes('Bike')) perKm = 5;
+  if(vehicle.includes('Car')) perKm = 12;
+  if(vehicle.includes('Tempo')) perKm = 15;
+  if(vehicle.includes('Mini')) perKm = 22;
+  if(vehicle.includes('Large')) perKm = 35;
+  var driver = document.getElementById('driverOption').value == 'yes' ? 500 : 0;
+  var total = (km * perKm) + driver;
+  document.getElementById('totalFare').innerText = 'Total Fare: Rs. ' + total;
+  return total;
+}
+function bookNowWhatsApp(){
+  var v = document.getElementById('vehicleSelect').value;
+  var name = document.getElementById('bookName').value || '';
+  var phone = document.getElementById('bookPhone').value || '';
+  var from = document.getElementById('pickupLoc').value || '';
+  var to = document.getElementById('dropLoc').value || '';
+  var date = document.getElementById('bookDate').value || '';
+  var time = document.getElementById('bookTime').value || '';
+  var km = document.getElementById('totalKm').value || '';
+  var total = calculatePrice();
+  var msg = 'Hi DriveShift! New Booking:\nName: ' + name + '\nPhone: ' + phone + '\nVehicle: ' + v + '\nPickup: ' + from + '\nDrop: ' + to + '\nDate: ' + date + ' Time: ' + time + '\nDistance: ' + km + ' KM\nTotal Fare: Rs. ' + total;
+  window.open('https://wa.me/918091086330?text=' + encodeURIComponent(msg), '_blank');
+}
+function calculateDelivery(){
+  var weight = document.getElementById('goodsWeight').value || 0;
+  var size = document.getElementById('goodsSize').value;
+  var price = 0; var suggestion = '';
+  if(weight < 100){ price = 200; suggestion = 'Suggested Vehicle: Bike / Scooty'; }
+  else if(weight < 600){ price = 800; suggestion = 'Suggested Vehicle: Tempo'; }
+  else if(weight < 1500){ price = 1500; suggestion = 'Suggested Vehicle: Mini Truck'; }
+  else { price = 3500; suggestion = 'Suggested Vehicle: Large Truck'; }
+  if(size == 'medium') price += 500;
+  if(size == 'large') price += 1500;
+  document.getElementById('deliveryPrice').innerText = 'Estimated Price: Rs. ' + price;
+  document.getElementById('vehicleSuggestion').innerText = suggestion;
+  return price;
+}
+function bookDeliveryWhatsApp(){
+  var name = document.getElementById('delName').value || '';
+  var from = document.getElementById('delFrom').value || '';
+  var to = document.getElementById('delTo').value || '';
+  var weight = document.getElementById('goodsWeight').value || '';
+  var size = document.getElementById('goodsSize').value;
+  var price = calculateDelivery();
+  var msg = 'Hi DriveShift! Delivery / Shifting Booking:\nName: ' + name + '\nPickup: ' + from + '\nDrop: ' + to + '\nWeight: ' + weight + ' Kg\nSize: ' + size + '\nEstimated Price: Rs. ' + price;
+  window.open('https://wa.me/918091086330?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
 
 </body>
 </html>
