@@ -44,13 +44,13 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vehicle-card{background:#fff;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.09);border:2px solid transparent;cursor:pointer}
 .vehicle-card.selected{border-color:#ff6b00;box-shadow:0 0 0 3px rgba(255,107,0,.25)}
-.vehicle-card img{width:100%;height:100px;object-fit:cover}
+.vehicle-card img{width:100%;height:100px;object-fit:cover;background:#eee}
 .vehicle-card .inner{padding:10px}
 .vehicle-card h4{font-size:16px}
 .rate{color:#0f5132;font-weight:800;background:#e6f4ea;display:inline-block;padding:4px 12px;border-radius:20px;margin:6px 0}
 .offer-strip{background:linear-gradient(90deg,#ff6b00,#ff9a00,#ff6b00);color:#fff;border-radius:12px;padding:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
 .offer-strip span{background:#fff;color:#ff6b00;padding:5px 12px;border-radius:20px;font-weight:800;font-size:13px;animation:bounceIcon 1s ease-in-out infinite;display:inline-block}
-.hero{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900');background-size:cover;background-position:center;color:#fff;border-radius:16px;padding:28px 16px;margin-bottom:14px}
+.hero{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80');background-size:cover;background-position:center;color:#fff;border-radius:16px;padding:28px 16px;margin-bottom:14px}
 .hero h2{font-size:26px;line-height:1.2}
 .hero p{font-size:14px;margin:8px 0 14px 0}
 .footer-note{font-size:12px;color:#888;text-align:center;margin-top:10px}
@@ -130,7 +130,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">WhatsApp / SMS will not open now, please select a vehicle first</p>
 </div>
 
-<!-- STEP 2 : PURPOSE - AUTO NEXT -->
+<!-- STEP 2 -->
 <div id="step2" class="step-box">
 <h3>🤔 Step 2: What Do You Want To Do?</h3>
 <p id="searchSummary" style="background:#f2f4f7;padding:10px;border-radius:10px;margin-bottom:12px"></p>
@@ -151,7 +151,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <button class="btn btn-outline" onclick="backToStep1()">← Back</button>
 </div>
 
-<!-- STEP 3A : TRAVEL - KM UPAR, SCROLL NAHI KARNA PADEGA -->
+<!-- STEP 3A : TRAVEL -->
 <div id="step3Travel" class="step-box">
 <h3>🚗 Step 3: Select a Vehicle for Travel</h3>
 <div class="top-input-box">
@@ -165,10 +165,10 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 </div>
 <p style="font-size:13px;font-weight:700;margin-bottom:8px">👇 Now Select Vehicle - No Scroll Needed</p>
 <div class="grid">
-<div class="vehicle-card" onclick="selectVehicle('Scooty',3,this)"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600"><div class="inner"><h4>Scooty</h4><div class="rate">Rs. 3 / km</div><p>2 Seater | Self Drive</p></div></div>
-<div class="vehicle-card" onclick="selectVehicle('Bike',5,this)"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600"><div class="inner"><h4>Bike</h4><div class="rate">Rs. 5 / km</div><p>2 Seater | Self Drive</p></div></div>
-<div class="vehicle-card" onclick="selectVehicle('Car',12,this)"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"><div class="inner"><h4>Car</h4><div class="rate">Rs. 12 / km</div><p>4 Seater | With / Without Driver</p></div></div>
-<div class="vehicle-card" onclick="selectVehicle('Tempo',15,this)"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600"><div class="inner"><h4>Tempo</h4><div class="rate">Rs. 15 / km</div><p>Small Goods + Travel</p></div></div>
+<div class="vehicle-card" onclick="selectVehicle('Scooty',3,this)"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=11'" loading="lazy"><div class="inner"><h4>Scooty</h4><div class="rate">Rs. 3 / km</div><p>2 Seater | Self Drive</p></div></div>
+<div class="vehicle-card" onclick="selectVehicle('Bike',5,this)"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=12'" loading="lazy"><div class="inner"><h4>Bike</h4><div class="rate">Rs. 5 / km</div><p>2 Seater | Self Drive</p></div></div>
+<div class="vehicle-card" onclick="selectVehicle('Car',12,this)"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=13'" loading="lazy"><div class="inner"><h4>Car</h4><div class="rate">Rs. 12 / km</div><p>4 Seater | With / Without Driver</p></div></div>
+<div class="vehicle-card" onclick="selectVehicle('Tempo',15,this)"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=14'" loading="lazy"><div class="inner"><h4>Tempo</h4><div class="rate">Rs. 15 / km</div><p>Small Goods + Travel</p></div></div>
 </div>
 <p class="total" id="travelFare">Total Fare: Rs. 0</p>
 <div class="sticky-bar">
@@ -177,7 +177,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 </div>
 </div>
 
-<!-- STEP 3B : GOODS - WEIGHT UPAR, SCROLL NAHI KARNA PADEGA -->
+<!-- STEP 3B : GOODS -->
 <div id="step3Goods" class="step-box">
 <h3>📦 Step 3: Enter Goods Details</h3>
 <div class="top-input-box">
@@ -208,7 +208,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 </div>
 </div>
 
-<!-- STEP 4 - CONFIRM -> PAYMENT -> SUCCESS -> MESSAGE -->
+<!-- STEP 4 -->
 <div id="step4" class="step-box">
 <h3>✅ Step 4: Confirm Booking</h3>
 <div id="finalSummary" style="background:#f2f4f7;padding:14px;border-radius:12px;line-height:1.8;font-size:14px"></div>
@@ -238,6 +238,7 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <button class="btn btn-outline" onclick="backToConfirm()">← Back</button>
 </div>
 
+<!-- FIXED: WhatsApp / SMS ab <a> link hai, button nahi -->
 <div class="completed-box" id="completedBox">
 <div style="font-size:50px">✅</div>
 <h2>Your Booking Has Been Successfully Completed!</h2>
@@ -245,8 +246,8 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <div><span class="booking-id" id="bookingIdText">Booking ID: DS0000</span></div>
 <p id="completedSummary" style="margin-top:8px"></p>
 <p style="font-size:13px;color:#555;margin-top:10px">Send your booking details to us:</p>
-<button class="btn btn-whatsapp" onclick="finalWhatsApp()">💬 Send via WhatsApp</button>
-<button class="btn btn-green" onclick="finalSMS()">💬 Send via Normal SMS</button>
+<a id="waLink" href="https://wa.me/918091086330" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 Send via WhatsApp</a>
+<a id="smsLink" href="sms:+918091086330" class="btn btn-green">💬 Send via Normal SMS</a>
 <a href="tel:+918091086330" class="btn">📞 Call DriveShift - 80910 86330</a>
 <button class="btn btn-outline" onclick="location.reload()">Book Another Ride →</button>
 </div>
@@ -265,12 +266,12 @@ input:focus,select:focus{border-color:#0f5132;box-shadow:0 0 0 3px rgba(15,81,50
 <div id="vehicles" class="box">
 <h3>🚗 Our Vehicles - Price per KM</h3><br>
 <div class="grid">
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600"><div class="inner"><h4>Scooty - Rs.3/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Scooty →</a></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600"><div class="inner"><h4>Bike - Rs.5/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Bike →</a></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"><div class="inner"><h4>Car - Rs.12/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Car →</a></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600"><div class="inner"><h4>Tempo - Rs.15/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Tempo →</a></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600"><div class="inner"><h4>Mini Truck - Rs.22/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Mini Truck →</a></div></div>
-<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a3a2f0?w=600"><div class="inner"><h4>Large Truck - Rs.35/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Large Truck →</a></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=21'" loading="lazy"><div class="inner"><h4>Scooty - Rs.3/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Scooty →</a></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=22'" loading="lazy"><div class="inner"><h4>Bike - Rs.5/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Bike →</a></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=23'" loading="lazy"><div class="inner"><h4>Car - Rs.12/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Car →</a></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=24'" loading="lazy"><div class="inner"><h4>Tempo - Rs.15/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Tempo →</a></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=25'" loading="lazy"><div class="inner"><h4>Mini Truck - Rs.22/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Mini Truck →</a></div></div>
+<div class="vehicle-card"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a3a2f0?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random=26'" loading="lazy"><div class="inner"><h4>Large Truck - Rs.35/km</h4><a href="#bookingFlow" class="btn btn-whatsapp">Book Large Truck →</a></div></div>
 </div>
 </div>
 
@@ -329,7 +330,6 @@ function goToStep3(){
   showStep(3);
   if(booking.purpose=='goods') calcGoodsFare();
 }
-// Bike select karte hi turant next - kyunki KM pehle se bhara hoga, scroll nahi karna padega
 function selectVehicle(name,price,el){
   booking.vehicle=name; booking.perKm=price;
   document.querySelectorAll('#step3Travel .vehicle-card').forEach(c=>c.classList.remove('selected'));
@@ -420,26 +420,24 @@ function showBookingSuccess(){
   document.getElementById('paymentBox').style.display='none';
   document.getElementById('completedBox').style.display='block';
   document.getElementById('completedBox').scrollIntoView({behavior:'smooth'});
+  // FIXED: WhatsApp / SMS ka link pehle se set kar do, taaki click pe turant khule
+  updateMessageLinks();
 }
-function finalWhatsApp(){
-  let msg='';
+// FIXED: Ye function message ka link banata hai
+function buildMessage(isSMS){
+  let sep = isSMS ? ' ' : '\n';
   if(booking.purpose=='travel'){
-    msg='Hi DriveShift! Travel Booking:\nBooking ID: '+booking.bookingId+'\nName: '+booking.name+'\nPhone: '+booking.phone+'\nPickup: '+booking.from+'\nDrop: '+booking.to+'\nDate: '+booking.date+'\nVehicle: '+booking.vehicle+'\nDistance: '+booking.km+' KM\nDriver: '+booking.driver+'\nTotal Fare: Rs. '+booking.fare+'\nPayment: '+booking.paymentText;
+    return 'Hi DriveShift! Travel Booking:'+sep+'Booking ID: '+booking.bookingId+sep+'Name: '+booking.name+sep+'Phone: '+booking.phone+sep+'Pickup: '+booking.from+sep+'Drop: '+booking.to+sep+'Date: '+booking.date+sep+'Vehicle: '+booking.vehicle+sep+'Distance: '+booking.km+' KM'+sep+'Driver: '+booking.driver+sep+'Total Fare: Rs. '+booking.fare+sep+'Payment: '+booking.paymentText;
   } else {
-    msg='Hi DriveShift! Goods / Shifting Booking:\nBooking ID: '+booking.bookingId+'\nName: '+booking.name+'\nPhone: '+booking.phone+'\nPickup: '+booking.from+'\nDrop: '+booking.to+'\nDate: '+booking.date+'\nGoods: '+booking.goodsType+'\nWeight: '+booking.weight+' Kg\nVehicle: '+booking.vehicle+'\nHelper: '+booking.helper+'\nEstimated Price: Rs. '+booking.fare+'\nPayment: '+booking.paymentText;
+    return 'Hi DriveShift! Goods / Shifting Booking:'+sep+'Booking ID: '+booking.bookingId+sep+'Name: '+booking.name+sep+'Phone: '+booking.phone+sep+'Pickup: '+booking.from+sep+'Drop: '+booking.to+sep+'Date: '+booking.date+sep+'Goods: '+booking.goodsType+sep+'Weight: '+booking.weight+' Kg'+sep+'Vehicle: '+booking.vehicle+sep+'Helper: '+booking.helper+sep+'Estimated Price: Rs. '+booking.fare+sep+'Payment: '+booking.paymentText;
   }
-  window.open('https://wa.me/918091086330?text='+encodeURIComponent(msg),'_blank');
 }
-function finalSMS(){
-  let msg='';
-  if(booking.purpose=='travel'){
-    msg='Hi DriveShift! Travel Booking: Booking ID: '+booking.bookingId+' Name: '+booking.name+' Phone: '+booking.phone+' Pickup: '+booking.from+' Drop: '+booking.to+' Date: '+booking.date+' Vehicle: '+booking.vehicle+' Distance: '+booking.km+' KM Driver: '+booking.driver+' Total Fare: Rs. '+booking.fare+' Payment: '+booking.paymentText;
-  } else {
-    msg='Hi DriveShift! Goods Booking: Booking ID: '+booking.bookingId+' Name: '+booking.name+' Phone: '+booking.phone+' Pickup: '+booking.from+' Drop: '+booking.to+' Date: '+booking.date+' Goods: '+booking.goodsType+' Weight: '+booking.weight+' Kg Vehicle: '+booking.vehicle+' Helper: '+booking.helper+' Estimated Price: Rs. '+booking.fare+' Payment: '+booking.paymentText;
-  }
+function updateMessageLinks(){
+  let waMsg = buildMessage(false);
+  let smsMsg = buildMessage(true);
+  document.getElementById('waLink').href = 'https://wa.me/918091086330?text=' + encodeURIComponent(waMsg);
   let isIPhone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  let smsLink = isIPhone ? 'sms:+918091086330&body=' + encodeURIComponent(msg) : 'sms:+918091086330?body=' + encodeURIComponent(msg);
-  window.location.href = smsLink;
+  document.getElementById('smsLink').href = isIPhone ? 'sms:+918091086330&body=' + encodeURIComponent(smsMsg) : 'sms:+918091086330?body=' + encodeURIComponent(smsMsg);
 }
 </script>
 
